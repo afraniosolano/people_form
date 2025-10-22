@@ -1,0 +1,14 @@
+{
+  "countries": [
+    {"id":"CO","name":"Colombia"}
+  ],
+  "departments": [
+    {"id":"ATL","countryId":"CO","name":"Atlántico"},
+    {"id":"CUN","countryId":"CO","name":"Cundinamarca"}
+  ],
+  "municipalities": [
+    {"id":"BQA","departmentId":"ATL","name":"Barranquilla"},
+    {"id":"SBL","departmentId":"ATL","name":"Soledad"},
+    {"id":"BOG","departmentId":"CUN","name":"Bogotá D.C."}
+  ]
+}
