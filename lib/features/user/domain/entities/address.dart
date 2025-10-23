@@ -15,9 +15,7 @@ class Address with _$Address {
   }) = _Address;
 
   factory Address.empty() => Address(
-        id: DateTime.now()
-            .millisecondsSinceEpoch
-            .toString(), // ✅ en vez de UniqueKey()
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
         countryId: '',
         departmentId: '',
         municipalityId: '',

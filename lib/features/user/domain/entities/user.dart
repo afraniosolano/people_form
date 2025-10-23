@@ -1,4 +1,3 @@
-// features/user/domain/entities/user.dart
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'address.dart';
 part 'user.freezed.dart';

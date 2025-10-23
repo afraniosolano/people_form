@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:people_form/core/utils/validators.dart';
 
 class UserFormScreen extends StatefulWidget {
   const UserFormScreen({super.key});
@@ -40,18 +41,21 @@ class _UserFormScreenState extends State<UserFormScreen> {
 
   void _continuar() {
     if (_formKey.currentState!.validate()) {
-      if (_birthDate == null) {
+      final error = Validators.validateBirthDate(_birthDate);
+      if (error != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Selecciona la fecha de nacimiento')),
+          SnackBar(content: Text(error)),
         );
         return;
       }
+
       final userData = {
         'firstName': _firstNameCtrl.text.trim(),
         'lastName': _lastNameCtrl.text.trim(),
         'birthDate': _birthDate!.toIso8601String(),
         'addresses': <Map<String, String>>[],
       };
+
       context.go('/addresses', extra: userData);
     }
   }
@@ -72,9 +76,7 @@ class _UserFormScreenState extends State<UserFormScreen> {
                   labelText: 'Nombre',
                   border: OutlineInputBorder(),
                 ),
-                validator: (v) => (v == null || v.trim().length < 2)
-                    ? 'Mínimo 2 caracteres'
-                    : null,
+                validator: (v) => Validators.validateName(v),
               ),
               const SizedBox(height: 12),
               TextFormField(
@@ -83,9 +85,7 @@ class _UserFormScreenState extends State<UserFormScreen> {
                   labelText: 'Apellido',
                   border: OutlineInputBorder(),
                 ),
-                validator: (v) => (v == null || v.trim().length < 2)
-                    ? 'Mínimo 2 caracteres'
-                    : null,
+                validator: (v) => Validators.validateName(v),
               ),
               const SizedBox(height: 12),
               InputDecorator(

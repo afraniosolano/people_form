@@ -1,4 +1,3 @@
-// app/router.dart
 import 'package:go_router/go_router.dart';
 import 'package:people_form/features/user/presentation/screens/user_form_screen.dart';
 import 'package:people_form/features/user/presentation/screens/addresses_screen.dart';

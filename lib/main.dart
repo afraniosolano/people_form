@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'app/router.dart'; // asegurate que este import coincide con tu ruta real
+import 'app/router.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
